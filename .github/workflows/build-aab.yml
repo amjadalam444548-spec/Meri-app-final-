@@ -1,0 +1,30 @@
+name: Build AAB from Web App
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Unzip and Build
+        run: |
+          unzip -o project.zip
+          bun install
+          bun add @capacitor/core @capacitor/cli @capacitor/android
+          bun run build
+          bunx cap add android
+          bunx cap sync
+      - name: Build AAB
+        run: |
+          cd android
+          ./gradlew bundleRelease
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release
+          path: android/app/build/outputs/bundle/release/app-release.aab
