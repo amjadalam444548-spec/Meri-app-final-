@@ -1,14 +1,11 @@
-Meri GitHub repo "Apna-Hisab" ke liye ek workflow file banao jiska naam "make-keystore.yml" ho.
+Mujhe meri GitHub repo "Apna-Hisab" ke liye ek "build.yml" workflow file chahiye.
 
-Ye workflow "workflow_dispatch" se chale, aur ye kaam kare:
-1. Ubuntu latest par chale
-2. Java 21 setup kare
-3. keytool se ek keystore banaye jisme:
-   alias = apnahisab
-   storepass = ApnaHisab123
-   keypass = ApnaHisab123
-   validity = 10000
-4. Us keystore ko base64 me convert karke "keystore-base64.txt" file banaye
-5. Us file ko Artifact me upload kare jiska naam "keystore-base64-file" ho
-
-Mujhe poora ready code do jo main .github/workflows/make-keystore.yml me paste kar sakun.
+Requirements:
+1. Workflow ka naam "Build AAB" ho
+2. "on: workflow_dispatch:" ho taake "Run workflow" ka button show ho
+3. Ye ubuntu-latest par chale
+4. Ye Java 21 setup kare
+5. Ye Android SDK setup kare
+6. Ye "./gradlew bundleRelease" command se Release AAB banaye
+7. Bani hui AAB file ko Artifact me upload kare jiska naam "app-release-aab" ho
+8. Mujhe sirf ready YAML code do jo main .github/workflows/build.yml me paste kar sakun, koi extra explanation nahi chahiye.
