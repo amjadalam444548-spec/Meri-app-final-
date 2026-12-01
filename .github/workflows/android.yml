@@ -1,0 +1,14 @@
+Meri GitHub repo "Apna-Hisab" ke liye ek workflow file banao jiska naam "make-keystore.yml" ho.
+
+Ye workflow "workflow_dispatch" se chale, aur ye kaam kare:
+1. Ubuntu latest par chale
+2. Java 21 setup kare
+3. keytool se ek keystore banaye jisme:
+   alias = apnahisab
+   storepass = ApnaHisab123
+   keypass = ApnaHisab123
+   validity = 10000
+4. Us keystore ko base64 me convert karke "keystore-base64.txt" file banaye
+5. Us file ko Artifact me upload kare jiska naam "keystore-base64-file" ho
+
+Mujhe poora ready code do jo main .github/workflows/make-keystore.yml me paste kar sakun.
