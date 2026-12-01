@@ -1,0 +1,74 @@
+name: Build Apna Hisab APK and AAB
+
+on:
+workflow_dispatch:
+
+jobs:
+build:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout Repository
+    uses: actions/checkout@v4
+
+  - name: Setup Java
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: '17'
+
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: '22'
+
+  - name: Setup Bun
+    uses: oven-sh/setup-bun@v2
+
+  - name: Extract Google AI Studio ZIP
+    run: |
+      ZIP_FILE=$(find . -maxdepth 2 -name "*.zip" | head -n 1)
+      if [ -n "$ZIP_FILE" ]; then
+        unzip -o "$ZIP_FILE" -d extracted
+      fi
+
+  - name: Locate Project
+    run: |
+      if [ -f extracted/package.json ]; then
+        cp -r extracted/. .
+      fi
+      ls -la
+      test -f package.json
+
+  - name: Install Dependencies
+    run: bun install
+
+  - name: Build Web App
+    run: bun run build
+
+  - name: Setup Capacitor
+    run: |
+      bun add @capacitor/core @capacitor/android
+      bun add -d @capacitor/cli
+
+  - name: Create Capacitor Android Project
+    run: |
+      if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
+        bunx cap init "Apna Hisab" "com.apnahisab.app" --web-dir dist
+      fi
+      bunx cap add android
+      bunx cap sync android
+
+  - name: Build APK and AAB
+    run: |
+      cd android
+      chmod +x gradlew
+      ./gradlew assembleDebug bundleRelease
+
+  - name: Upload APK and AAB
+    uses: actions/upload-artifact@v4
+    with:
+      name: Apna-Hisab-Android
+      path: |
+        android/app/build/outputs/apk/debug/*.apk
+        android/app/build/outputs/bundle/release/*.aab
